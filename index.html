@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>신호기 생존대</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="menu" class="screen">
+  <div class="panel">
+    <h1>신호기 생존대</h1>
+    <input id="name" maxlength="10" placeholder="닉네임">
+    <button id="create">방 만들기</button>
+    <div class="row"><input id="code" maxlength="4" inputmode="numeric" placeholder="방 코드 4자리"><button id="join">입장</button></div>
+  </div>
+</div>
+<div id="lobby" class="screen hide">
+  <div class="panel">
+    <h2>방 코드 <span id="roomCode"></span></h2>
+    <label>스테이지 <select id="stage"></select></label>
+    <p id="env"></p>
+    <ul id="players"></ul>
+    <div id="jobs" class="grid"></div>
+    <label><input type="checkbox" id="dup"> 직업 중복 허용</label>
+    <div class="row"><button id="ready">준비</button><button id="start">게임 시작</button><button id="leave">나가기</button></div>
+  </div>
+</div>
+<div id="game" class="hide">
+  <canvas id="cv"></canvas>
+  <div id="top" class="panel"><div id="clock"></div><div class="bar"><i id="beaconBar"></i><span id="beaconText"></span></div><div id="depot"></div></div>
+  <div id="resbar" class="panel"></div>
+  <div id="toast"></div>
+  <div id="hotbar"></div>
+  <div id="joy"><div id="knob"></div></div>
+  <div id="buttons">
+    <button id="bAct">공격<br>채집</button><button id="bUse">납품<br>구조</button><button id="bEat">먹기</button><button id="bCraft">제작</button>
+  </div>
+  <div id="craft" class="panel hide"></div>
+  <button id="debug" class="hide">배속 1x</button>
+  <div id="over" class="screen hide"><div class="panel"><h2 id="overText"></h2><button id="again">로비로 (방장)</button><button id="quit">나가기</button></div></div>
+</div>
+<div id="err"></div>
+<script src="./config.js"></script>
+<script type="module" src="./client.js"></script>
+</body>
+</html>
